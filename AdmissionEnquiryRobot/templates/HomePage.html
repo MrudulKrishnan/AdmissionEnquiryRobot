@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Management System - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .module-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+    }
+    
+    .module-card:hover {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    }
+    
+    .stats-card {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    }
+    
+    .notification-badge {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Header Navigation -->
+  <header class="gradient-bg shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <div class="flex items-center">
+          <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-lg">
+            <span class="text-blue-600 font-bold text-xl">🏫</span>
+          </div>
+          <div class="ml-4">
+            <h1 class="text-2xl font-bold text-white">Management System</h1>
+            <p class="text-blue-100 text-sm">Comprehensive Educational Management Platform</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <button class="text-white hover:text-blue-200 transition-colors">
+              <span class="text-2xl">🔔</span>
+              <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-xs text-white notification-badge">3</span>
+            </button>
+          </div>
+          <div class="flex items-center space-x-2 text-white">
+            <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+              <span class="text-sm font-semibold">AD</span>
+            </div>
+            <span class="text-sm font-medium">Admin User</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Welcome Section -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 fade-in">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Welcome to Management Dashboard</h2>
+        <p class="text-gray-600 text-lg max-w-3xl mx-auto">
+          Streamline your educational institution management with our comprehensive suite of tools. 
+          Access all modules from this central dashboard to efficiently manage courses, departments, 
+          hostels, labs, library, members, and more.
+        </p>
+      </div>
+      
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8">
+        <div class="stats-card rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-blue-600">150+</div>
+          <div class="text-sm text-gray-600">Total Students</div>
+        </div>
+        <div class="stats-card rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-green-600">25</div>
+          <div class="text-sm text-gray-600">Active Courses</div>
+        </div>
+        <div class="stats-card rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-purple-600">8</div>
+          <div class="text-sm text-gray-600">Departments</div>
+        </div>
+        <div class="stats-card rounded-xl p-4 text-center">
+          <div class="text-2xl font-bold text-orange-600">12</div>
+          <div class="text-sm text-gray-600">Active Labs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Management Modules Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- About Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">ℹ️</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">About Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Manage institution information, history, mission, and general details</p>
+          <a href="{% url 'AddManageAbout' %}"><button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage About
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Course Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">📚</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Course Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Add, edit, and manage academic courses and curriculum</p>
+          <a href="{% url 'AddManageCourse' %}"><button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Courses
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Department Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">🏢</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Department Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Organize and manage academic departments and faculty</p>
+          <a href="{% url 'AddManageDepartment' %}"><button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Departments
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Hostel Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">🏠</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Hostel Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Manage student accommodation, rooms, and hostel facilities</p>
+          <a href="{% url 'AddManageHostel' %}"><button class="w-full bg-orange-600 hover:bg-orange-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Hostels
+          </button></a>   
+        </div>
+      </div>
+
+      <!-- Lab Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">🔬</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Lab Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Oversee laboratory equipment, schedules, and resources</p>
+          <a href="{% url 'AddManageLab' %}"><button class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Labs
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Library Book Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">📖</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Library Book Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Catalog and manage library books, lending, and inventory</p>
+          <a href="{% url 'AddManageLibraryBook' %}"><button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Library
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Members Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">👥</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Members Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Manage students, faculty, and staff member information</p>
+          <a href="{% url 'AddManageMembers' %}"><button class="w-full bg-teal-600 hover:bg-teal-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Members
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Notification Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">🔔</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Notification Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Send and manage announcements and notifications</p>
+          <a href="{% url 'AddManageNotification' %}"><button class="w-full bg-yellow-600 hover:bg-yellow-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Notifications
+          </button></a>
+        </div>
+      </div>
+
+      <!-- NSS Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">🤝</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">NSS Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Manage National Service Scheme activities and volunteers</p>
+          <a href="{% url 'AddManageNSS' %}"><button class="w-full bg-pink-600 hover:bg-pink-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage NSS
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Placement Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">💼</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Placement Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Track job placements, companies, and career services</p>
+          <a href="{% url 'AddManagePlacement' %}"><button class="w-full bg-cyan-600 hover:bg-cyan-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Placements
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Syllabus Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">📋</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Syllabus Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Create and manage course syllabi and academic content</p>
+          <a href="{% url 'AddManageSyllabus' %}"><button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Syllabus
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Candidate Enquiry Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">📝</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Candidate Enquiry Management</h3>
+          <p class="text-gray-600 text-sm mb-4">View and manage student admission enquiries and applications</p>
+          <a href="{% url 'ManageCandidateEnquiry' %}"><button class="w-full bg-rose-600 hover:bg-rose-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Candidate Enquiries
+          </button></a>
+        </div>
+      </div>
+
+      <!-- Chatbot Management -->
+      <div class="module-card card-hover rounded-xl p-6 fade-in">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="text-3xl">💬</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Chatbot Management</h3>
+          <p class="text-gray-600 text-sm mb-4">Configure and manage AI chatbot for student and staff queries</p>
+          <a href="{% url 'chatbot' %}"><button class="w-full bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+            Manage Chatbot
+          </button></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mt-8 fade-in">
+      <h3 class="text-xl font-semibold text-gray-900 mb-6">Recent Activity</h3>
+      <div class="space-y-4">
+        <div class="flex items-center space-x-4 p-4 bg-blue-50 rounded-lg">
+          <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+            <span class="text-white text-sm">📚</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-gray-900 font-medium">New course "Advanced Mathematics" added</p>
+            <p class="text-gray-500 text-sm">2 hours ago</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4 p-4 bg-green-50 rounded-lg">
+          <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+            <span class="text-white text-sm">👥</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-gray-900 font-medium">15 new students registered</p>
+            <p class="text-gray-500 text-sm">5 hours ago</p>
+          </div>
+        </div>
+        
+        <div class="flex items-center space-x-4 p-4 bg-purple-50 rounded-lg">
+          <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+            <span class="text-white text-sm">🔔</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-gray-900 font-medium">Exam schedule notification sent</p>
+            <p class="text-gray-500 text-sm">1 day ago</p>
+          </div>
+        </div>
+     

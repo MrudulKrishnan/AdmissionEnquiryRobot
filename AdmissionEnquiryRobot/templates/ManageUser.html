@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete User Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .warning-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .status-active {
+            background: linear-gradient(90deg, #dcfce7 0%, #bbf7d0 100%);
+            border-left: 4px solid #22c55e;
+        }
+        
+        .status-inactive {
+            background: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-left: 4px solid #6b7280;
+        }
+        
+        .status-suspended {
+            background: linear-gradient(90deg, #fef2f2 0%, #fecaca 100%);
+            border-left: 4px solid #ef4444;
+        }
+        
+        .danger-zone {
+            background: linear-gradient(90deg, #fef2f2 0%, #fee2e2 100%);
+            border: 2px dashed #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <span class="text-red-600 font-bold text-lg">🗑️</span>
+                    </div>
+                    <h1 class="ml-3 text-2xl font-bold text-white">User Deletion Management</h1>
+                </div>
+                <div class="text-white">
+                    <span class="text-sm opacity-90">Total Users: </span>
+                    <span class="font-semibold">8</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Warning Banner -->
+        <div class="danger-zone rounded-xl p-6 mb-8 warning-pulse">
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                    <span class="text-red-600 font-bold">⚠️</span>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-lg font-semibold text-red-800">Danger Zone - User Deletion</h3>
+                    <p class="text-red-700 text-sm">Deleting users is permanent and cannot be undone. All user data, files, and associated records will be permanently removed.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Search and Filter Panel -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-lg p-6 sticky top-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-blue-600 font-bold">🔍</span>
+                        </div>
+                        <h2 class="ml-3 text-xl font-semibold text-gray-900">Search & Filter</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label for="searchUser" class="block text-sm font-medium text-gray-700 mb-2">Search Users</label>
+                            <input type="text" id="searchUser" name="searchUser"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all"
+                                   placeholder="Search by name or email...">
+                        </div>
+                        
+                        <div>
+                            <label for="roleFilter" class="block text-sm font-medium text-gray-700 mb-2">Filter by Role</label>
+                            <select id="roleFilter" name="roleFilter"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all">
+                                <option value="">All Roles</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Manager">Manager</option>
+                                <option value="User">User</option>
+                                <option value="Editor">Editor</option>
+                                <option value="Viewer">Viewer</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="statusFilter" class="block text-sm font-medium text-gray-700 mb-2">Filter by Status</label>
+                            <select id="statusFilter" name="statusFilter"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Suspended">Suspended</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="departmentFilter" class="block text-sm font-medium text-gray-700 mb-2">Filter by Department</label>
+                            <select id="departmentFilter" name="departmentFilter"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all">
+                                <option value="">All Departments</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Sales">Sales</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="Finance">Finance</option>
+                            </select>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-gray-200">
+                            <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-blue-700 transition-colors mb-2">
+                                🔍 Apply Filters
+                            </button>
+                            <button class="w-full bg-gray-200 text-gray-700 py-2 px-4 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                                🔄 Reset Filters
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="mt-8 p-4 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border border-red-200">
+                        <h3 class="text-sm font-medium text-gray-700 mb-3">User Statistics</h3>
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold text-green-600">6</div>
+                                <div class="text-xs text-gray-500">Active Users</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-red-600">2</div>
+                                <div class="text-xs text-gray-500">Inactive/Suspended</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Users List -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                                <span class="text-red-600 font-bold">👥</span>
+                            </div>
+                            <h2 class="ml-3 text-xl font-semibold text-gray-900">Users to Delete</h2>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="text-blue-600 hover:text-blue-700 text-sm font-medium px-3 py-1 rounded-lg hover:bg-blue-50 transition-colors">
+                                📤 Export List
+                            </button>
+                            <button class="text-red-600 hover:text-red-700 text-sm font-medium px-3 py-1 rounded-lg hover:bg-red-50 transition-colors">
+                                🗑️ Delete Selected
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 max-h-96 overflow-y-auto">
+                        <!-- Sample User 1 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        JD
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">John Doe</h3>
+                                        <p class="text-sm text-gray-600">john.doe@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">Manager</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">Engineering</span>
+                                    </div>
+                                </div>
+                                <div class="status-active p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-green-700 font-semibold">Active</span>
+                                    <span class="text-gray-600 ml-2">• Joined: Jan 15, 2023</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User 2 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        JS
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Jane Smith</h3>
+                                        <p class="text-sm text-gray-600">jane.smith@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">User</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">Marketing</span>
+                                    </div>
+                                </div>
+                                <div class="status-inactive p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-gray-700 font-semibold">Inactive</span>
+                                    <span class="text-gray-600 ml-2">• Joined: Mar 10, 2023</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 30 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User 3 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        MB
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Mike Brown</h3>
+                                        <p class="text-sm text-gray-600">mike.brown@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">Editor</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">Sales</span>
+                                    </div>
+                                </div>
+                                <div class="status-active p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-green-700 font-semibold">Active</span>
+                                    <span class="text-gray-600 ml-2">• Joined: Feb 5, 2023</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 1 day ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User 4 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        SW
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Sarah Wilson</h3>
+                                        <p class="text-sm text-gray-600">sarah.wilson@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">Admin</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">HR</span>
+                                    </div>
+                                </div>
+                                <div class="status-suspended p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-red-700 font-semibold">Suspended</span>
+                                    <span class="text-gray-600 ml-2">• Joined: Dec 1, 2022</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 7 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User 5 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        TJ
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Tom Johnson</h3>
+                                        <p class="text-sm text-gray-600">tom.johnson@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">Viewer</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">Finance</span>
+                                    </div>
+                                </div>
+                                <div class="status-active p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-green-700 font-semibold">Active</span>
+                                    <span class="text-gray-600 ml-2">• Joined: Apr 20, 2023</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 5 minutes ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User 6 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        LD
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Lisa Davis</h3>
+                                        <p class="text-sm text-gray-600">lisa.davis@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">User</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">Engineering</span>
+                                    </div>
+                                </div>
+                                <div class="status-active p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-green-700 font-semibold">Active</span>
+                                    <span class="text-gray-600 ml-2">• Joined: May 8, 2023</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 3 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User 7 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        RG
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Robert Garcia</h3>
+                                        <p class="text-sm text-gray-600">robert.garcia@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">Manager</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">Marketing</span>
+                                    </div>
+                                </div>
+                                <div class="status-active p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-green-700 font-semibold">Active</span>
+                                    <span class="text-gray-600 ml-2">• Joined: Jun 12, 2023</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 1 hour ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sample User 8 -->
+                        <div class="card-hover bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-4 border border-gray-200 fade-in">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <input type="checkbox" class="w-4 h-4 text-red-600 border-gray-300 rounded focus:ring-red-500">
+                                    <div class="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                        AM
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-gray-900">Anna Martinez</h3>
+                                        <p class="text-sm text-gray-600">anna.martinez@company.com</p>
+                                    </div>
+                                </div>
+                                <button class="bg-red-600 hover:bg-red-700 text-white text-sm font-medium px-3 py-1 rounded-lg transition-colors">
+                                    🗑️ Delete User
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="grid grid-cols-2 gap-3 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">💼 Role:</span>
+                                        <span class="text-gray-700 font-medium">Editor</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">🏢 Department:</span>
+                                        <span class="text-gray-700 font-medium">Sales</span>
+                                    </div>
+                                </div>
+                                <div class="status-inactive p-2 rounded text-xs">
+                                    <span class="font-medium text-gray-700">📊 Status:</span>
+                                    <span class="text-gray-700 font-semibold">Inactive</span>
+                                    <span class="text-gray-600 ml-2">• Joined: Jul 3, 2023</span>
+                                    <span class="text-gray-600 ml-2">• Last Active: 15 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-gray-500 text-sm">
+                <p>User Deletion Management System - Handle user removal with care and proper authorization</p>
+            </div>
+        </div>
+    </footer>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd13eba4187f5d',t:'MTc1NzY1NTcwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add & Manage Syllabus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .syllabus-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .topic-item {
+            background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid #0ea5e9;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <span class="text-green-600 font-bold text-lg">📋</span>
+                    </div>
+                    <h1 class="ml-3 text-2xl font-bold text-white">Syllabus Manager</h1>
+                </div>
+                <div class="text-white">
+                    <span class="text-sm opacity-90">Total Syllabi: </span>
+                    <span class="font-semibold">4</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Add New Syllabus Form -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-6">
+                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                        <span class="text-green-600 font-bold">➕</span>
+                    </div>
+                    <h2 class="ml-3 text-xl font-semibold text-gray-900">Create New Syllabus</h2>
+                </div>
+                
+                <form class="space-y-6" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                        <input type="text" id="subject" name="Subject" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                    </div>
+                    
+                    <div>
+                        <label for="Instructor" class="block text-sm font-medium text-gray-700 mb-2">Instructor</label>
+                        <input type="text" id="Instructor" name="Instructor" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                    </div>
+                    
+                    <div>
+                        <label for="KeyTopics" class="block text-sm font-medium text-gray-700 mb-2">Key Topics</label>
+                        <textarea id="KeyTopics" name="KeyTopics" rows="4" required
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all resize-none"
+                                  placeholder="Enter key topics covered in the syllabus..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="course" class="block text-sm font-medium text-gray-700 mb-2">Course</label>
+                        <select id="course" name="Course" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                            <option value="">Select course</option>
+                            {% for course in courses %}
+                                <option value="{{ course.id }}">{{ course.CourseName }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="semester" class="block text-sm font-medium text-gray-700 mb-2">Semester</label>
+                        <select id="semester" name="Semester" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                            <option value="">Select semester</option>
+                            <option value="First Semester">First Semester</option>
+                            <option value="Second Semester">Second Semester</option>
+                            <option value="Third Semester">Third Semester</option>
+                            <option value="Fourth Semester">Fourth Semester</option>
+                            <option value="Fifth Semester">Fifth Semester</option>
+                        </select>
+                    </div>
+                    
+
+                    
+                    <div>
+                        <label for="syllabusFile" class="block text-sm font-medium text-gray-700 mb-2">Syllabus File</label>
+                        <div class="relative">
+                            <input type="file" id="syllabusFile" name="SyllabusFile" accept=".pdf,.doc,.docx" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100">
+                            <p class="text-xs text-gray-500 mt-1">Upload PDF, DOC, or DOCX files (Max 10MB)</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea id="description" name="Description" rows="4" required
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all resize-none"
+                                  placeholder="Enter syllabus description and overview..."></textarea>
+                    </div>
+                    
+                    
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-green-700 hover:to-emerald-700 transition-all transform hover:scale-105 shadow-lg">
+                        📋 Create Syllabus
+                    </button>
+                </form>
+                
+                <!-- Quick Stats -->
+                <div class="mt-8 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <h3 class="text-sm font-medium text-gray-700 mb-3">Syllabus Stats</h3>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <div class="text-2xl font-bold text-green-600">4</div>
+                            <div class="text-xs text-gray-500">Active Syllabi</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-blue-600">3</div>
+                            <div class="text-xs text-gray-500">Semesters</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Syllabus List -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-blue-600 font-bold">📚</span>
+                        </div>
+                        <h2 class="ml-3 text-xl font-semibold text-gray-900">Manage Syllabi</h2>
+                    </div>
+                    <button class="text-red-600 hover:text-red-700 text-sm font-medium px-3 py-1 rounded-lg hover:bg-red-50 transition-colors">
+                        Clear All
+                    </button>
+                </div>
+                
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    <!-- Sample Syllabus 1 -->
+                     {% for syllabus in data %}
+                    <div class="card-hover bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-200 fade-in">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center space-x-2">
+                                <span class="syllabus-badge bg-blue-500 text-white text-xs px-2 py-1 rounded-full font-medium">💻 {{ syllabus.Subject }}</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-medium">{{ syllabus.Course.CourseCode }}</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <a href="{{ syllabus.SyllabusFile.url }}" download>
+                                    <button class="text-blue-600 hover:text-blue-700 text-sm font-medium px-2 py-1 rounded-lg hover:bg-blue-100 transition-colors">
+                                        👁️ View
+                                    </button>
+                                </a>
+                                <a href="{% url 'EditSyllabus' syllabus.id %}">
+                                    <button class="text-green-600 hover:text-green-700 text-sm font-medium px-2 py-1 rounded-lg hover:bg-green-100 transition-colors">
+                                        ✏️ Edit
+                                    </button>
+                                </a>
+                                <a href="{% url 'DeleteSyllabus' syllabus.id %}">
+                                    <button class="text-red-600 hover:text-red-700 text-sm font-medium px-2 py-1 rounded-lg hover:bg-red-100 transition-colors">
+                                        🗑️ Delete
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="grid grid-cols-2 gap-3 text-sm">
+                                <div>
+                                    <span class="text-gray-500">📅 Semester:</span>
+                                    <span class="text-gray-700 font-medium">{{ syllabus.Semester }}</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-500">👨‍🏫 Instructor:</span>
+                                    <span class="text-gray-700 font-medium">{{ syllabus.Instructor }}</span>
+                                </div>
+                            </div>
+                            <div class="topic-item p-2 rounded text-xs">
+                                <span class="font-medium text-gray-700">📖 Key Topics:</span>
+                                <span class="text-gray-600">{{ syllabus.KeyTopics}}</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500 text-sm">🎯 Objectives:</span>
+                                <p class="text-gray-600 text-xs mt-1">{{ syllabus.Description}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-gray-500 text-sm">
+                <p>Syllabus Management System - Create and organize comprehensive course syllabi</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <style>
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-20px); }
+        }
+    </style>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97dd0378f1497fce',t:'MTc1NzY1NTAzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

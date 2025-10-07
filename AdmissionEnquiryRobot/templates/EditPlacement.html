@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Placement</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+    .fade-in { animation: fadeIn 0.5s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Header -->
+  <header class="gradient-bg shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+            <span class="text-orange-600 font-bold text-lg">✏️</span>
+          </div>
+          <h1 class="ml-3 text-2xl font-bold text-white">Edit Placement</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Edit Form -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+      <h2 class="text-xl font-semibold text-gray-900 mb-6">Update Placement Details</h2>
+
+      <form method="POST" action="">
+        {% csrf_token %}
+        <div class="space-y-6">
+          <div>
+            <label for="jobTitle" class="block text-sm font-medium text-gray-700 mb-2">Job Title</label>
+            <input type="text" id="jobTitle" name="JobTitle" value="{{ placement.JobTitle }}" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="jobDescription" class="block text-sm font-medium text-gray-700 mb-2">Job Description</label>
+            <textarea id="jobDescription" name="JobDescription" rows="3"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">{{ placement.JobDescription }}</textarea>
+          </div>
+
+          <div>
+            <label for="eligibilityCriteria" class="block text-sm font-medium text-gray-700 mb-2">Eligibility Criteria</label>
+            <textarea id="eligibilityCriteria" name="EligibilityCriteria" rows="2"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">{{ placement.EligibilityCriteria }}</textarea>
+          </div>
+
+          <div>
+            <label for="salary" class="block text-sm font-medium text-gray-700 mb-2">Salary</label>
+            <input type="text" id="salary" name="Salary" value="{{ placement.Salary }}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="location" class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+            <input type="text" id="location" name="Location" value="{{ placement.Location }}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="companyName" class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+            <input type="text" id="companyName" name="CompanyName" value="{{ placement.CompanyName }}" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="contactPerson" class="block text-sm font-medium text-gray-700 mb-2">Contact Person</label>
+            <input type="text" id="contactPerson" name="ContactPerson" value="{{ placement.ContactPerson }}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="contactNo" class="block text-sm font-medium text-gray-700 mb-2">Contact No.</label>
+            <input type="tel" id="contactNo" name="ContactNumber" value="{{ placement.ContactNumber }}" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+            <input type="email" id="email" name="Email" value="{{ placement.Email }}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="modes" class="block text-sm font-medium text-gray-700 mb-2">Modes</label>
+            <select id="modes" name="Mode" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+              <option value="">Select placement mode</option>
+              <option value="On Campus" {% if placement.Mode == "On Campus" %}selected{% endif %}>On Campus</option>
+              <option value="Off Campus" {% if placement.Mode == "Off Campus" %}selected{% endif %}>Off Campus</option>
+              <option value="Pool Campus" {% if placement.Mode == "Pool Campus" %}selected{% endif %}>Pool Campus</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="venue" class="block text-sm font-medium text-gray-700 mb-2">Venue</label>
+            <input type="text" id="venue" name="Venue" value="{{ placement.Location }}"
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+
+          <div>
+            <label for="interviewDate" class="block text-sm font-medium text-gray-700 mb-2">Interview Date</label>
+            <input type="date" id="interviewDate" name="InterviewDate" value="{{ placement.InterviewDate|date:'Y-m-d' }}" required
+                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all">
+          </div>
+        </div>
+
+        <div class="mt-8 flex justify-between">
+          <a href="{% url 'AddManagePlacement' %}" 
+             class="px-6 py-3 bg-gray-200 rounded-lg text-gray-700 font-medium hover:bg-gray-300 transition-all">⬅ Back</a>
+          <button type="submit" 
+                  class="px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-600 text-white rounded-lg font-semibold hover:from-orange-700 hover:to-amber-700 transition-all transform hover:scale-105 shadow-lg">
+            💾 Update Placement
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="text-center text-gray-500 text-sm">
+        <p>Placement Management System - Edit and manage campus recruitment details</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

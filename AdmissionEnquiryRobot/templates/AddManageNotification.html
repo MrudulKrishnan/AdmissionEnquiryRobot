@@ -1,0 +1,161 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add & Manage Admission Notifications</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <span class="text-blue-600 font-bold text-lg">📢</span>
+                    </div>
+                    <h1 class="ml-3 text-2xl font-bold text-white">Admission Notification Manager</h1>
+                </div>
+                <div class="text-white">
+                    <span class="text-sm opacity-90">Total Notifications: </span>
+                    <span class="font-semibold">{{ data.count }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Add New Notification Form -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center mb-6">
+                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                        <span class="text-green-600 font-bold">➕</span>
+                    </div>
+                    <h2 class="ml-3 text-xl font-semibold text-gray-900">Add New Notification</h2>
+                </div>
+                
+                <form class="space-y-6" method="post">
+                    {% csrf_token %}
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                        <input type="text" id="title" name="Title" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                               placeholder="Enter notification title">
+                    </div>
+
+                    <div>
+                        <label for="notification" class="block text-sm font-medium text-gray-700 mb-2">Notification Content</label>
+                        <textarea id="notification" name="Notification" rows="5" required
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                                  placeholder="Enter notification message..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="type" class="block text-sm font-medium text-gray-700 mb-2">Notification Type</label>
+                        <select id="type" name="Type" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                            <option value="">Select notification type</option>
+                            <option value="Admission">Admission</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all transform hover:scale-105 shadow-lg">
+                        📢 Add Notification
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Notifications List -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-blue-600 font-bold">📋</span>
+                        </div>
+                        <h2 class="ml-3 text-xl font-semibold text-gray-900">Manage Notifications</h2>
+                    </div>
+                    <button class="text-red-600 hover:text-red-700 text-sm font-medium px-3 py-1 rounded-lg hover:bg-red-50 transition-colors">
+                        Clear All
+                    </button>
+                </div>
+                
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                     {% for notification in data %}
+                    <div class="card-hover bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-200 fade-in">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="notification-badge bg-blue-500 text-white text-xs px-2 py-1 rounded-full font-medium">{{ notification.Type }}</span>
+                                    <span class="text-sm text-gray-500 font-semibold">{{ notification.Title }}</span>
+                                </div>
+                                <p class="text-gray-800 text-sm leading-relaxed mb-3">
+                                    {{ notification.Notification }}
+                                </p>
+                                <div class="flex space-x-2">
+                                    <a href="{% url 'DeleteNotification' notification.id %}">
+                                    <button class="text-red-600 hover:text-red-700 text-sm font-medium px-3 py-1 rounded-lg hover:bg-red-100 transition-colors">
+                                        🗑️ Delete
+                                    </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-gray-500 text-sm">
+                <p>Admission Notification System - Keep students and staff informed with timely updates</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

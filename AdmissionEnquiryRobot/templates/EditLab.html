@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Laboratory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-bg { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+    .fade-in { animation: fadeIn 0.5s ease-in; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Header -->
+  <header class="gradient-bg shadow-lg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex items-center">
+        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+          <span class="text-purple-600 font-bold text-lg">🧪</span>
+        </div>
+        <h1 class="ml-3 text-2xl font-bold text-white">Edit Laboratory</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- Edit Lab Form -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 fade-in">
+    <div class="bg-white rounded-xl shadow-lg p-6">
+      <form method="POST" action="" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+        
+        <!-- Lab Name -->
+        <div>
+          <label for="labName" class="block text-sm font-medium text-gray-700 mb-2">Lab Name</label>
+          <input type="text" id="labName" name="LabName" value="{{ lab.LabName }}" required
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label for="department" class="block text-sm font-medium text-gray-700 mb-2">Department</label>
+          <select id="department" name="Department" required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+            <option value="">-- Select Department --</option>
+            {% for dept in departments %}
+              <option value="{{ dept.id }}" {% if lab.Department.id == dept.id %}selected{% endif %}>
+                {{ dept.DepartmentName }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <label for="features" class="block text-sm font-medium text-gray-700 mb-2">Features</label>
+          <textarea id="features" name="Features" rows="4" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none">{{ lab.Features }}</textarea>
+        </div>
+
+        <!-- Safety Rules -->
+        <div>
+          <label for="safetyRules" class="block text-sm font-medium text-gray-700 mb-2">Safety Rules</label>
+          <textarea id="safetyRules" name="SafetyRules" rows="4" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none">{{ lab.SafetyRules }}</textarea>
+        </div>
+
+        <!-- Lab Assistant -->
+        <div>
+          <label for="labAssistant" class="block text-sm font-medium text-gray-700 mb-2">Lab Assistant</label>
+          <input type="text" id="labAssistant" name="LabAssistant" value="{{ lab.LabAssistant }}" required
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+
+        <!-- Contact Number -->
+        <div>
+          <label for="ContactNumber" class="block text-sm font-medium text-gray-700 mb-2">Lab Assistant Contact Number</label>
+          <input type="text" id="ContactNumber" name="ContactNumber" value="{{ lab.ContactNumber }}" required
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex items-center justify-between">
+          <a href="{% url 'AddManageLab' %}" 
+             class="bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-all">
+            ⬅️ Cancel
+          </a>
+          <button type="submit"
+                  class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-purple-700 hover:to-indigo-700 transition-all transform hover:scale-105 shadow-lg">
+            💾 Update Laboratory
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 bg-white border-t border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="text-center text-gray-500 text-sm">
+        <p>Update details of your laboratory safely and efficiently.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

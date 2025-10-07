@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Book - Library Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- Header -->
+  <header class="gradient-bg shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+            <span class="text-green-600 font-bold text-lg">📚</span>
+          </div>
+          <h1 class="ml-3 text-2xl font-bold text-white">Edit Book</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Form Section -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="bg-white rounded-xl shadow-lg p-8">
+      <div class="flex items-center mb-6">
+        <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+          <span class="text-yellow-600 font-bold">✏️</span>
+        </div>
+        <h2 class="ml-3 text-xl font-semibold text-gray-900">Update Book Details</h2>
+      </div>
+
+      <form class="space-y-6" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+          <label for="bookName" class="block text-sm font-medium text-gray-700 mb-2">Book Name</label>
+          <input type="text" id="bookName" name="BookTitle" value="{{ book.BookTitle }}" required
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all">
+        </div>
+
+        <div>
+          <label for="authorName" class="block text-sm font-medium text-gray-700 mb-2">Author Name</label>
+          <input type="text" id="authorName" name="Author" value="{{ book.Author }}" required
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all">
+        </div>
+
+        <div>
+          <label for="bookType" class="block text-sm font-medium text-gray-700 mb-2">Type of Book</label>
+          <select id="bookType" name="TypeOfBook" required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all">
+            <option value="">Select book category</option>
+            <optgroup label="Fiction">
+              <option value="Novel" {% if book.TypeOfBook == "Novel" %}selected{% endif %}>Novel</option>
+              <option value="Short stories" {% if book.TypeOfBook == "Short stories" %}selected{% endif %}>Short Stories</option>
+              <option value="Fantasy" {% if book.TypeOfBook == "Fantasy" %}selected{% endif %}>Fantasy</option>
+              <option value="Science fiction" {% if book.TypeOfBook == "Science fiction" %}selected{% endif %}>Science Fiction</option>
+              <option value="Mystery/Thriller" {% if book.TypeOfBook == "Mystery/Thriller" %}selected{% endif %}>Mystery/Thriller</option>
+              <option value="Romance" {% if book.TypeOfBook == "Romance" %}selected{% endif %}>Romance</option>
+              <option value="Historical fiction" {% if book.TypeOfBook == "Historical fiction" %}selected{% endif %}>Historical Fiction</option>
+            </optgroup>
+            <optgroup label="Non-Fiction">
+              <option value="Biographies & Autobiographies" {% if book.TypeOfBook == "Biographies & Autobiographies" %}selected{% endif %}>Biographies & Autobiographies</option>
+              <option value="Memoirs" {% if book.TypeOfBook == "Memoirs" %}selected{% endif %}>Memoirs</option>
+              <option value="History" {% if book.TypeOfBook == "History" %}selected{% endif %}>History</option>
+              <option value="Travel" {% if book.TypeOfBook == "Travel" %}selected{% endif %}>Travel</option>
+              <option value="Self-help" {% if book.TypeOfBook == "Self-help" %}selected{% endif %}>Self-help</option>
+              <option value="Science & Technology" {% if book.TypeOfBook == "Science & Technology" %}selected{% endif %}>Science & Technology</option>
+              <option value="Philosophy" {% if book.TypeOfBook == "Philosophy" %}selected{% endif %}>Philosophy</option>
+              <option value="Politics" {% if book.TypeOfBook == "Politics" %}selected{% endif %}>Politics</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div>
+          <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+          <textarea id="description" name="Description" rows="4" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all resize-none">{{ book.Description }}</textarea>
+        </div>
+
+        {% comment %} <div>
+          <label for="createdDate" class="block text-sm font-medium text-gray-700 mb-2">Created Date</label>
+          <input type="date" id="createdDate" name="Date" value="{{ book.Date|date:'Y-m-d' }}" required
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all">
+        </div>
+ {% endcomment %}
+        <!-- File Upload Field -->
+        <div>
+          <label for="bookFile" class="block text-sm font-medium text-gray-700 mb-2">Replace Book File (optional)</label>
+          <input type="file" id="bookFile" name="File"
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent transition-all">
+          {% if book.File %}
+            <p class="mt-2 text-sm text-gray-500">Current File: <a href="{{ book.File.url }}" class="text-blue-600 hover:underline">Download</a></p>
+          {% endif %}
+        </div>
+
+        <button type="submit"
+                class="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-white py-3 px-6 rounded-lg font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all transform hover:scale-105 shadow-lg">
+          💾 Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 bg-white border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="text-center text-gray-500 text-sm">
+        <p>Library Management System - Edit and update your book details</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
